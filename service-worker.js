@@ -1,4 +1,4 @@
-const CACHE = 'nord-en-couleurs-v5';
+const CACHE = 'nord-en-couleurs-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
