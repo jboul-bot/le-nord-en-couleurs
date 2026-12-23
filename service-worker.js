@@ -1,4 +1,4 @@
-const CACHE = 'nord-en-couleurs-v4';
+const CACHE = 'nord-en-couleurs-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -9,7 +9,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
-  if (url.hostname === 'geo.api.gouv.fr' || url.hostname.endsWith('tile.openstreetmap.org') || url.hostname === 'unpkg.com') {
+  if (url.hostname === 'geo.api.gouv.fr' || url.hostname.endsWith('tile.openstreetmap.org') || url.hostname.endsWith('basemaps.cartocdn.com') || url.hostname === 'unpkg.com') {
     event.respondWith(caches.open(CACHE).then(async cache => {
       const cached = await cache.match(event.request);
       try { const fresh = await fetch(event.request); if (fresh.ok) cache.put(event.request, fresh.clone()); return fresh; }
